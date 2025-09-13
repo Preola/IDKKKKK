@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Date</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    #countdown {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #d63384;
+    }
+    img {
+      width: 300px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+    form {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 80%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #d63384;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b12a6a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Countdown to Our Date 💖</h1>
+  <div id="countdown"></div>
+
+  <img src="https://placedog.net/500" alt="Cute Dog" />
+
+  <form>
+    <label for="time">1. What time works best for your date?</label>
+    <input type="text" id="time" name="time" placeholder="e.g., 6:00 PM" required />
+
+    <label for="activity">2. What would you like to do for the date?</label>
+    <textarea id="activity" name="activity" rows="4" placeholder="Tell me your idea..." required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // Countdown Timer
+    const countdownEl = document.getElementById("countdown");
+    const targetDate = new Date("September 16, 2025 23:59:59").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        countdownEl.innerHTML = "It's time! 🎉";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
